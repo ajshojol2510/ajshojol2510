@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Asif Jardary | Electrical & Electronic Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --bg-card: #111827;
+            --bg-elevated: #1a2236;
+            --border: rgba(148, 163, 184, 0.1);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --accent-secondary: #06b6d4;
+            --accent-tertiary: #f472b6;
+            --gold: #fbbf24;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ─── Animated Background Canvas ─── */
+        #particle-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2; pointer-events: none;
+        }
+
+        .bg-gradient {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: -3;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(99,102,241,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 80%, rgba(6,182,212,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(251,191,36,0.04) 0%, transparent 60%);
+        }
+
+        /* ─── Navigation ─── */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 1.2rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px) saturate(1.2);
+            background: rgba(11, 15, 25, 0.75);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(11, 15, 25, 0.92);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+        .logo {
+            font-weight: 800; font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--text), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none;
+            font-weight: 500; font-size: 0.85rem;
+            transition: all 0.3s ease; position: relative;
+            padding: 0.3rem 0;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 50%;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            transition: all 0.3s ease; transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+
+        /* ─── Hero ─── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 8rem 5% 4rem; position: relative;
+        }
+        .hero-container {
+            max-width: 1100px; width: 100%;
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .hero-content { animation: fadeInUp 1s ease-out; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(6,182,212,0.1));
+            border: 1px solid rgba(99,102,241,0.25);
+            border-radius: 50px; font-size: 0.8rem;
+            color: var(--accent); margin-bottom: 1.5rem;
+            font-weight: 600; letter-spacing: 0.5px;
+            animation: pulse-glow 3s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.2); }
+            50% { box-shadow: 0 0 20px 5px rgba(99,102,241,0.1); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; font-weight: 700;
+            line-height: 1.1; margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 0%, #c7d2fe 50%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer-text 4s infinite linear;
+            background-size: 200% auto;
+        }
+        @keyframes shimmer-text {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem; color: var(--text-muted);
+            margin-bottom: 1.5rem; font-weight: 400;
+            min-height: 1.5em;
+        }
+        .hero-subtitle .cursor { color: var(--accent); animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .hero-description {
+            color: var(--text-muted); font-size: 0.95rem;
+            max-width: 520px; margin-bottom: 2rem; line-height: 1.7;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn {
+            padding: 0.9rem 2rem; border-radius: 12px;
+            font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none; display: inline-flex;
+            align-items: center; gap: 0.6rem; border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: white; box-shadow: 0 8px 30px var(--accent-glow);
+            position: relative; overflow: hidden;
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px var(--accent-glow); }
+
+        .btn-secondary {
+            background: var(--bg-card); color: var(--text);
+            border: 1px solid var(--border); backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent); background: rgba(99,102,241,0.08);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Visual with Photo */
+        .hero-visual {
+            display: flex; justify-content: center; align-items: center;
+            animation: fadeIn 1.4s ease-out;
+            position: relative;
+        }
+        .profile-orbit {
+            position: relative; width: 340px; height: 340px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .orbit-ring {
+            position: absolute; width: 100%; height: 100%;
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 50%; animation: spin-slow 20s linear infinite;
+        }
+        .orbit-ring:nth-child(2) {
+            width: 80%; height: 80%; border-color: rgba(6,182,212,0.12);
+            animation-direction: reverse; animation-duration: 15s;
+        }
+        .orbit-dot {
+            position: absolute; width: 10px; height: 10px;
+            border-radius: 50%; background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+        .orbit-dot:nth-child(1) { top: -5px; left: 50%; transform: translateX(-50%); background: var(--accent); }
+        .orbit-dot:nth-child(2) { bottom: -5px; left: 50%; transform: translateX(-50%); background: var(--accent-secondary); }
+        .orbit-dot:nth-child(3) { left: -5px; top: 50%; transform: translateY(-50%); background: var(--gold); }
+        .orbit-dot:nth-child(4) { right: -5px; top: 50%; transform: translateY(-50%); background: var(--accent-tertiary); }
+
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .profile-card {
+            position: relative; width: 260px; height: 320px;
+            border-radius: 20px; overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 2;
+        }
+        .profile-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(99,102,241,0.1) 100%);
+            pointer-events: none;
+        }
+        .profile-photo {
+            width: 160px; height: 160px; border-radius: 50%;
+            object-fit: cover; object-position: top center;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+            margin-bottom: 1.2rem; position: relative; z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .profile-info { text-align: center; position: relative; z-index: 1; }
+        .profile-info h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .profile-info p { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* ─── Sections ─── */
+        section { padding: 5rem 5%; max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.05));
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 50px; font-size: 0.75rem;
+            color: var(--accent); margin-bottom: 1rem;
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 600;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; font-weight: 700; margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, var(--text), #c7d2fe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle { color: var(--text-muted); max-width: 500px; margin: 0 auto; font-size: 0.9rem; }
+
+        /* ─── About ─── */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .about-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.8rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .about-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--gold));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .about-card:hover::before { transform: scaleX(1); }
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99,102,241,0.25);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .about-card h3 {
+            font-size: 1rem; margin-bottom: 1.2rem;
+            display: flex; align-items: center; gap: 0.7rem;
+            text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 600; color: var(--accent);
+        }
+        .about-card h3 i { font-size: 0.9rem; }
+        .info-row {
+            display: flex; justify-content: space-between;
+            padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-muted); font-size: 0.8rem; }
+        .info-value { font-weight: 500; font-size: 0.85rem; }
+
+        /* ─── Timeline ─── */
+        .timeline { position: relative; padding-left: 1.5rem; }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0;
+            height: 100%; width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-secondary), var(--gold));
+        }
+        .timeline-item { position: relative; padding-bottom: 2.5rem; padding-left: 1.5rem; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -1.5rem; top: 0.4rem;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: var(--bg); border: 3px solid var(--accent);
+            transform: translateX(-7px);
+            box-shadow: 0 0 15px rgba(99,102,241,0.3);
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-7px) scale(1.3);
+            box-shadow: 0 0 25px rgba(99,102,241,0.5);
+        }
+        .timeline-content {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.4rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .timeline-content::after {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 100px; height: 100px;
+            background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .timeline-content:hover {
+            border-color: rgba(99,102,241,0.3);
+            transform: translateX(8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
+        .timeline-title { font-size: 1.05rem; font-weight: 600; }
+        .timeline-badge {
+            padding: 0.3rem 0.8rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50px; font-size: 0.7rem;
+            font-weight: 600; color: white;
+        }
+        .timeline-institution { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+        .timeline-details { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.8rem; }
+        .detail-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
+        .detail-item i { color: var(--accent); font-size: 0.75rem; }
+
+        /* ─── Skills with Bar Charts ─── */
+        .skills-container { display: flex; flex-direction: column; gap: 1.2rem; max-width: 800px; margin: 0 auto; }
+        .skill-bar-item {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.4rem 1.8rem;
+            transition: all 0.4s ease;
+        }
+        .skill-bar-item:hover {
+            border-color: rgba(99,102,241,0.25);
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .skill-bar-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        .skill-bar-name {
+            display: flex; align-items: center; gap: 0.8rem;
+            font-weight: 600; font-size: 1rem;
+        }
+        .skill-bar-name i {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; color: white;
+        }
+        .skill-bar-percent {
+            font-weight: 700; font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .skill-bar-track {
+            width: 100%; height: 10px;
+            background: rgba(148, 163, 184, 0.08);
+            border-radius: 50px; overflow: hidden;
+            position: relative;
+        }
+        .skill-bar-fill {
+            height: 100%; border-radius: 50px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            width: 0; position: relative;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(99,102,241,0.2);
+        }
+        .skill-bar-fill::after {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 20px; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            border-radius: 50px;
+            animation: shimmer-bar 2s infinite;
+        }
+        @keyframes shimmer-bar {
+            0% { transform: translateX(-20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(20px); opacity: 0; }
+        }
+
+        /* ─── Projects ─── */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+        .project-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .project-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(99,102,241,0.03), rgba(6,182,212,0.03));
+            opacity: 0; transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .project-card:hover::before { opacity: 1; }
+        .project-card:hover {
+            border-color: rgba(99,102,241,0.25);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        .project-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .project-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: white;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover .project-icon { transform: rotate(-5deg) scale(1.1); }
+        .project-name { font-weight: 600; font-size: 0.95rem; }
+        .project-category { font-size: 0.75rem; color: var(--text-muted); }
+        .project-desc { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem; line-height: 1.6; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .project-tag {
+            padding: 0.25rem 0.7rem;
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 50px; font-size: 0.75rem;
+            color: var(--accent-light);
+            transition: all 0.3s ease;
+        }
+        .project-tag:hover { background: rgba(99,102,241,0.15); transform: scale(1.05); }
+
+        /* ─── Footer ─── */
+        footer {
+            text-align: center; padding: 3rem 5%;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 0.8rem;
+        }
+        footer .social-links { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+        footer .social-links a {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        footer .social-links a::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        footer .social-links a:hover::before { opacity: 1; }
+        footer .social-links a:hover {
+            color: white; border-color: transparent;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px var(--accent-glow);
+        }
+        footer .social-links a i { position: relative; z-index: 1; }
+
+        /* ─── Scroll Reveal ─── */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 968px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero-description { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { order: -1; }
+            .profile-orbit { width: 280px; height: 280px; }
+            .profile-card { width: 220px; height: auto; padding: 2rem 1rem; }
+            .profile-photo { width: 140px; height: 140px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .section-title { font-size: 1.9rem; }
+        }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .timeline { padding-left: 1rem; }
+            .timeline-item { padding-left: 1.2rem; }
+            .skill-bar-item { padding: 1.2rem; }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%;
+            width: 80%; max-width: 300px; height: 100vh;
+            background: var(--bg-card); z-index: 1001;
+            padding: 6rem 2rem 2rem;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 1px solid var(--border);
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu ul li { margin-bottom: 1.5rem; }
+        .mobile-menu ul li a {
+            color: var(--text); text-decoration: none;
+            font-size: 1rem; font-weight: 500;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .mobile-menu ul li a i { color: var(--accent); width: 20px; }
+        .overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 1000;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* Divider */
+        .section-divider {
+            max-width: 1100px; margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div class="bg-gradient"></div>
+
+    <nav id="navbar">
+        <div class="logo">Asif Jardary</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" onclick="toggleMenu()"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about" onclick="toggleMenu()"><i class="fas fa-user"></i> About</a></li>
+            <li><a href="#education" onclick="toggleMenu()"><i class="fas fa-graduation-cap"></i> Education</a></li>
+            <li><a href="#experience" onclick="toggleMenu()"><i class="fas fa-briefcase"></i> Experience</a></li>
+            <li><a href="#projects" onclick="toggleMenu()"><i class="fas fa-folder-open"></i> Projects</a></li>
+            <li><a href="#skills" onclick="toggleMenu()"><i class="fas fa-chart-bar"></i> Skills</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-circle-check"></i> BSc Electrical & Electronic Engineering</div>
+                <h1>Md. Asif Jardary</h1>
+                <p class="hero-subtitle" id="typewriter"></p>
+                <p class="hero-description">
+                    An enthusiastic and resourceful engineer with a strong foundation in Electrical and Electronics Engineering,
+                    specializing in IoT, power systems, and communication technologies. Experienced in designing innovative
+                    projects including microcontroller-based attendance systems, bus tracking solutions, and laser engravers.
+                    Passionate about data analysis, teaching, and integrating cost-effective technology solutions.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View Projects</a>
+                    <a href="#skills" class="btn btn-secondary"><i class="fas fa-chart-bar"></i> View Skills</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="profile-orbit">
+                    <div class="orbit-ring"><div class="orbit-dot"></div><div class="orbit-dot"></div><div class="orbit-dot"></div><div class="orbit-dot"></div></div>
+                    <div class="orbit-ring"></div>
+                    <div class="profile-card">
+                        <img src="bpsc.jpg" alt="Md. Asif Jardary" class="profile-photo">
+                        <div class="profile-info">
+                            <h3>Md. Asif Jardary</h3>
+                            <p>Electrical Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About -->
+    <section id="about">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-user"></i> About Me</div>
+            <h2 class="section-title">Personal Information</h2>
+            <p class="section-subtitle">Professional engineer based in Dhaka, Bangladesh, with a passion for IoT and embedded systems.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <h3><i class="fas fa-id-card"></i> Basic Details</h3>
+                <div class="info-row"><span class="info-label">Full Name</span><span class="info-value">Md. Asif Jardary</span></div>
+                <div class="info-row"><span class="info-label">Location</span><span class="info-value">Dhaka, Bangladesh</span></div>
+                <div class="info-row"><span class="info-label">Nationality</span><span class="info-value">Bangladeshi</span></div>
+                <div class="info-row"><span class="info-label">Degree</span><span class="info-value">BSc in EEE</span></div>
+                <div class="info-row"><span class="info-label">University</span><span class="info-value">University of Dhaka</span></div>
+            </div>
+            <div class="about-card reveal reveal-delay-1">
+                <h3><i class="fas fa-address-book"></i> Contact</h3>
+                <div class="info-row"><span class="info-label">Mobile</span><span class="info-value">+880 1717-535209</span></div>
+                <div class="info-row"><span class="info-label">Email</span><span class="info-value">ajshojol360@gmail.com</span></div>
+                <div class="info-row"><span class="info-label">Location</span><span class="info-value">Dhaka, Bangladesh</span></div>
+                <br>
+                <h3 style="margin-top: 1rem;"><i class="fas fa-language"></i> Languages</h3>
+                <div style="margin-top: 0.8rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <span class="project-tag">Bengali (Native)</span>
+                    <span class="project-tag">English (Fluent)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Education -->
+    <section id="education">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-graduation-cap"></i> Academic Background</div>
+            <h2 class="section-title">Education</h2>
+            <p class="section-subtitle">Strong academic foundation from prestigious institutions across Bangladesh.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h4 class="timeline-title">Bachelor of Science in Electrical & Electronic Engineering</h4>
+                        <span class="timeline-badge">2019 – 2023</span>
+                    </div>
+                    <div class="timeline-institution"><i class="fas fa-university"></i> University of Dhaka, Dhaka, Bangladesh</div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">
+                        Department of Electrical and Electronic Engineering. Specialized in IoT, power systems,
+                        and communication technologies. Completed innovative projects including bus tracking systems
+                        and attendance management solutions.
+                    </p>
+                    <div class="timeline-details">
+                        <div class="detail-item"><i class="fas fa-star"></i><span>CGPA: 3.16 / 4.00</span></div>
+                        <div class="detail-item"><i class="fas fa-clock"></i><span>Duration: 4 Years</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-1">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h4 class="timeline-title">Higher Secondary Certificate (HSC) — Science</h4>
+                        <span class="timeline-badge">2016 – 2018</span>
+                    </div>
+                    <div class="timeline-institution"><i class="fas fa-school"></i> Notre Dame College, Dhaka</div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">
+                        Science Group — One of Bangladesh's most prestigious colleges, achieving perfect GPA
+                        with strong foundation in Physics, Chemistry, and Mathematics.
+                    </p>
+                    <div class="timeline-details">
+                        <div class="detail-item"><i class="fas fa-star"></i><span>GPA: 5.00 / 5.00</span></div>
+                        <div class="detail-item"><i class="fas fa-flask"></i><span>Group: Science</span></div>
+                        <div class="detail-item"><i class="fas fa-building-columns"></i><span>Board: Dhaka</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-2">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h4 class="timeline-title">Secondary School Certificate (SSC) — Science</h4>
+                        <span class="timeline-badge">2011 – 2016</span>
+                    </div>
+                    <div class="timeline-institution"><i class="fas fa-school"></i> Kaliganj KUP Pilot High School</div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">
+                        Science Group — Built strong foundational knowledge in mathematics and sciences,
+                        achieving perfect GPA and developing early interest in technology and engineering.
+                    </p>
+                    <div class="timeline-details">
+                        <div class="detail-item"><i class="fas fa-star"></i><span>GPA: 5.00 / 5.00</span></div>
+                        <div class="detail-item"><i class="fas fa-flask"></i><span>Group: Science</span></div>
+                        <div class="detail-item"><i class="fas fa-building-columns"></i><span>Board: Dinajpur</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-briefcase"></i> Professional</div>
+            <h2 class="section-title">Work Experience</h2>
+            <p class="section-subtitle">Industry experience in software development and technical project execution.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h4 class="timeline-title">Junior Software Developer</h4>
+                        <span class="timeline-badge">2019 – 2020</span>
+                    </div>
+                    <div class="timeline-institution"><i class="fas fa-building"></i> Merinasoft Ltd, Dhaka, Bangladesh</div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">
+                        Developed and maintained software applications, collaborated with cross-functional teams
+                        on project delivery, and gained practical experience in professional software development workflows.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Projects -->
+    <section id="projects">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-folder-open"></i> Portfolio</div>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">Innovative engineering projects demonstrating practical application of technical skills.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-bus"></i></div>
+                    <div><div class="project-name">DU Metro 1921</div><div class="project-category">Bus Tracking System | 2023 – 2025</div></div>
+                </div>
+                <p class="project-desc">Real-time bus tracking solution for University of Dhaka campus transportation. Integrated GPS modules with mobile application for live location monitoring.</p>
+                <div class="project-tags">
+                    <span class="project-tag">GPS Tracking</span><span class="project-tag">Mobile App</span><span class="project-tag">IoT</span><span class="project-tag">Real-time Data</span>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-1">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-font"></i></div>
+                    <div><div class="project-name">Charulipi</div><div class="project-category">Bengali Typography App | 2021 – 2022</div></div>
+                </div>
+                <p class="project-desc">Android application for Bengali typography and text styling. Designed intuitive UI for creative text formatting and font customization.</p>
+                <div class="project-tags">
+                    <span class="project-tag">Android</span><span class="project-tag">Typography</span><span class="project-tag">UI/UX</span><span class="project-tag">Java/Kotlin</span>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-2">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-fingerprint"></i></div>
+                    <div><div class="project-name">Tipshoi</div><div class="project-category">Attendance System | 2024 – 2025</div></div>
+                </div>
+                <p class="project-desc">Microcontroller-based automated attendance management system. Utilized RFID/fingerprint sensors for accurate student/staff tracking and reporting.</p>
+                <div class="project-tags">
+                    <span class="project-tag">Embedded C</span><span class="project-tag">RFID</span><span class="project-tag">Arduino</span><span class="project-tag">Database</span>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-3">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-laser-pointer"></i></div>
+                    <div><div class="project-name">Laser Engraver</div><div class="project-category">DIY Engineering Project</div></div>
+                </div>
+                <p class="project-desc">Designed and built a cost-effective laser engraving machine using Arduino control systems. Capable of engraving on wood, acrylic, and leather materials.</p>
+                <div class="project-tags">
+                    <span class="project-tag">Arduino</span><span class="project-tag">CNC</span><span class="project-tag">G-code</span><span class="project-tag">Hardware Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Publications -->
+    <section id="publications">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-book-open"></i> Research</div>
+            <h2 class="section-title">Publications</h2>
+            <p class="section-subtitle">Contributions to technical literature and knowledge sharing.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-book"></i></div>
+                    <div><div class="project-name">ICT Hacks</div><div class="project-category">i Publication</div></div>
+                </div>
+                <p class="project-desc">Published technical content on information and communication technology, sharing practical insights and innovative solutions in the tech space.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Skills with Bar Charts -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-chart-bar"></i> Expertise</div>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">Core competencies from the second CV — measured by proficiency level.</p>
+        </div>
+        <div class="skills-container">
+            <div class="skill-bar-item reveal" data-skill="90">
+                <div class="skill-bar-header">
+                    <div class="skill-bar-name"><i class="fas fa-microchip"></i> Embedded Engineering</div>
+                    <div class="skill-bar-percent">90%</div>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+            </div>
+            <div class="skill-bar-item reveal reveal-delay-1" data-skill="85">
+                <div class="skill-bar-header">
+                    <div class="skill-bar-name"><i class="fab fa-android"></i> Android App Development</div>
+                    <div class="skill-bar-percent">85%</div>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+            </div>
+            <div class="skill-bar-item reveal reveal-delay-2" data-skill="80">
+                <div class="skill-bar-header">
+                    <div class="skill-bar-name"><i class="fas fa-file-powerpoint"></i> Microsoft PowerPoint</div>
+                    <div class="skill-bar-percent">80%</div>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+            </div>
+            <div class="skill-bar-item reveal reveal-delay-3" data-skill="78">
+                <div class="skill-bar-header">
+                    <div class="skill-bar-name"><i class="fas fa-file-word"></i> Microsoft Word</div>
+                    <div class="skill-bar-percent">78%</div>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+            </div>
+            <div class="skill-bar-item reveal reveal-delay-4" data-skill="82">
+                <div class="skill-bar-header">
+                    <div class="skill-bar-name"><i class="fas fa-cogs"></i> Engineering</div>
+                    <div class="skill-bar-percent">82%</div>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Workshops -->
+    <section id="workshops">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-chalkboard-user"></i> Training</div>
+            <h2 class="section-title">Workshops Conducted</h2>
+            <p class="section-subtitle">Experience in organizing and delivering technical training sessions.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-wifi"></i></div>
+                    <div><div class="project-name">Workshop on IoT using ESP32</div><div class="project-category">IEEE Event | 2023</div></div>
+                </div>
+                <p class="project-desc">Conducted hands-on sessions on Internet of Things applications using ESP32 microcontrollers for IEEE student members.</p>
+            </div>
+            <div class="project-card reveal reveal-delay-1">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-presentation-screen"></i></div>
+                    <div><div class="project-name">Webinar on Microsoft PowerPoint</div><div class="project-category">University of Dhaka</div></div>
+                </div>
+                <p class="project-desc">Delivered an online webinar on advanced PowerPoint techniques and presentation design for university students and faculty.</p>
+            </div>
+            <div class="project-card reveal reveal-delay-2">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-robot"></i></div>
+                    <div><div class="project-name">Introduction to Arduino</div><div class="project-category">Nawab Faizunnesa Girls School, Cumilla</div></div>
+                </div>
+                <p class="project-desc">Introduced secondary school students to Arduino programming and basic electronics through interactive demonstrations.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="mailto:ajshojol360@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="tel:+8801717535209" title="Phone"><i class="fas fa-phone"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="font-weight: 500; color: var(--text);">Md. Asif Jardary</p>
+        <p style="margin-top: 0.3rem; font-size: 0.75rem;">Electrical & Electronic Engineer | University of Dhaka</p>
+        <p style="margin-top: 0.8rem; font-size: 0.7rem; opacity: 0.6;"> Dhaka, Bangladesh. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ─── Particle Canvas ───
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = 60;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ─── Navbar Scroll ───
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ─── Mobile Menu ───
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('active') ? 'hidden' : '';
+        }
+
+        // ─── Scroll Reveal ───
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ─── Skill Bar Animation ───
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.skill-bar-fill');
+                    const percent = entry.target.dataset.skill;
+                    setTimeout(() => { fill.style.width = percent + '%'; }, 200);
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.skill-bar-item').forEach(el => skillObserver.observe(el));
+
+        // ─── Typewriter Effect ───
+        const subtitle = document.getElementById('typewriter');
+        const text = 'Electrical & Electronic Engineer';
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                subtitle.innerHTML = text.substring(0, i + 1) + '<span class="cursor">|</span>';
+                i++;
+                setTimeout(typeWriter, 80);
+            } else {
+                subtitle.innerHTML = text + '<span class="cursor">|</span>';
+            }
+        }
+        setTimeout(typeWriter, 600);
+
+        // ─── Smooth Scroll ───
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
